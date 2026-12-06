@@ -21,3 +21,6 @@ kramdown:
   input: GFM
   syntax_highlighter: rouge
 permalink: /:categories/:title/
+exclude:
+  - GEMINI.md
+  - README.md

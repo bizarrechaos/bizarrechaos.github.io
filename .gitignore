@@ -2,6 +2,7 @@ _site
 .jekyll-cache
 .sass-cache
 *.swp
+GEMINI.md
 .env
 .env.*
 *.key
