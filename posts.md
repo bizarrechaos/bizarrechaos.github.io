@@ -1,11 +1,18 @@
 ---
 layout: default
+title: Posts
 permalink: /posts/
 ---
-
-<p>$ ls <span class="reserved">-lt</span> <span class="string">posts</span><br />total {{ site.posts | size }}</p>
-<p>
-    {% for post in site.categories.posts %}
-        -rw-r--r-- 1 {{ site.nick }} admin {{ post.content | size }} {{ post.date | date: "%b %d %Y %H:%M" }} <a class="string" href="{{ post.url }}">{{ post.title }}</a><br />
-    {% endfor %}
+<p style="font-family: var(--font-mono); font-size: 0.88rem; margin-bottom: 0.5rem;">
+  <span class="prompt">$</span> ls <span class="reserved">-lt</span> <span class="string">posts</span><br />
+  <span class="comment">total {{ site.posts | size }}</span>
 </p>
+
+<ul class="term-list">
+  {% for post in site.posts %}
+  <li>
+    <span class="term-meta">-rw-r--r-- {{ post.date | date: "%Y-%m-%d" }}</span>
+    <a class="term-title" href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a>
+  </li>
+  {% endfor %}
+</ul>

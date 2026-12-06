@@ -1,7 +1,20 @@
-<div class="row">
-  <div class="col-lg-8 col-lg-offset-2">
-    <footer>
-      {{ site.bye_message }}
-    </footer>
-  </div>
-</div>
+<footer class="site-footer">
+  <span>{{ site.bye_message }}</span>
+  <span><a href="{{ '/feed/' | prepend: site.baseurl }}">RSS</a> · <a href="https://{{ site.source_code.server }}/{{ site.source_code.nick }}" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+</footer>
+<script>
+document.querySelectorAll('pre').forEach(pre => {
+  const btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.type = 'button';
+  btn.textContent = 'Copy';
+  btn.addEventListener('click', () => {
+    const code = pre.querySelector('code');
+    navigator.clipboard.writeText((code ? code.innerText : pre.innerText).trim()).then(() => {
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
