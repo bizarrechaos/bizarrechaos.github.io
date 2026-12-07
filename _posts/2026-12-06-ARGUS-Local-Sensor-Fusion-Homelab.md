@@ -1,6 +1,9 @@
 ---
 layout: post
 title: "ARGUS: Local RF, Airspace, and Sensor Fusion"
+series: "Homelab Security Stack"
+series_order: 4
+image: /attachments/homelab-stack/argus-stats.png
 date: 2026-12-06 22:55:00 +0000
 categories:
     - posts

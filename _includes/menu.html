@@ -1,9 +1,8 @@
 <nav class="site-nav" aria-label="Main navigation">
-  <span><span class="prompt">$</span> ls <a href="{{ '/' | prepend: site.baseurl }}"{% if page.url == '/' %} class="active"{% endif %}>~</a></span>
+  <span class="nav-prompt"><span class="prompt">$</span> ls <a href="{{ '/' | prepend: site.baseurl }}"{% if page.url == '/' %} class="active"{% endif %}>~</a></span>
   <ul>
-    <li><a href="{{ '/posts/' | prepend: site.baseurl }}"{% if page.url contains '/posts/' %} class="active"{% endif %}>posts</a></li>
+    <li><a href="{{ '/posts/' | prepend: site.baseurl }}"{% if page.url contains '/posts/' or page.layout == 'post' %} class="active"{% endif %}>posts</a></li>
     <li><a href="{{ '/category/' | prepend: site.baseurl }}"{% if page.url contains '/category/' %} class="active"{% endif %}>categories</a></li>
-    <li><a href="{{ '/pubkey/' | prepend: site.baseurl }}"{% if page.url contains '/pubkey/' %} class="active"{% endif %}>pubkey</a></li>
     <li><a href="{{ '/feed/' | prepend: site.baseurl }}">feed</a></li>
   </ul>
 </nav>

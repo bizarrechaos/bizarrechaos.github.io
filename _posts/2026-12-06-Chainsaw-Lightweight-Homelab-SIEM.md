@@ -1,6 +1,9 @@
 ---
 layout: post
 title: "Chainsaw: A Lightweight Homelab SIEM on SQLite"
+series: "Homelab Security Stack"
+series_order: 2
+image: /attachments/homelab-stack/chainsaw-triage.png
 date: 2026-12-06 22:00:00 +0000
 categories:
     - posts

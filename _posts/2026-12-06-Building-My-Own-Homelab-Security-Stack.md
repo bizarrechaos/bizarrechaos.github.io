@@ -1,6 +1,8 @@
 ---
 layout: post
 title: "Building My Own Homelab Security Stack"
+series: "Homelab Security Stack"
+series_order: 1
 date: 2026-12-06 21:00:00 +0000
 categories:
     - posts

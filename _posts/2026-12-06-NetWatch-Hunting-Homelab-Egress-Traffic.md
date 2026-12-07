@@ -1,6 +1,9 @@
 ---
 layout: post
 title: "NetWatch: Hunting Homelab Egress and DNS Anomalies"
+series: "Homelab Security Stack"
+series_order: 3
+image: /attachments/homelab-stack/netwatch-overview.png
 date: 2026-12-06 22:30:00 +0000
 categories:
     - posts

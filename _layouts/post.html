@@ -10,20 +10,48 @@ layout: default
     <h1>{{ page.title }}</h1>
     <div class="meta">
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
-      <span>&bull;</span>
+      <span aria-hidden="true">&bull;</span>
       <span>~{{ read_time }} min read</span>
       {% if page.author %}
-      <span>&bull;</span>
+      <span aria-hidden="true">&bull;</span>
       <span>{{ page.author }}</span>
       {% endif %}
       {% if page.tags.size > 0 %}
-      <span>&bull;</span>
-      {% for tag in page.tags %}
-      <a href="{{ site.baseurl }}/category/#{{ tag }}" class="tag-pill">{{ tag }}</a>
-      {% endfor %}
+      <span aria-hidden="true">&bull;</span>
+      <span class="meta-tags">
+        {% for tag in page.tags %}
+        <a href="{{ site.baseurl }}/category/#{{ tag | slugify }}" class="tag-pill">{{ tag }}</a>
+        {% endfor %}
+      </span>
       {% endif %}
     </div>
   </header>
+
+  {% if page.series %}
+  {% assign series_posts = site.posts | where: "series", page.series | sort: "series_order" %}
+  {% assign total_parts = series_posts | size %}
+  {% if total_parts > 1 %}
+  <aside class="series-box" aria-label="Series navigation">
+    <div class="series-header">
+      <span class="prompt">$</span> series: <span class="string">{{ page.series }}</span>
+      <span class="series-count">(Part {{ page.series_order }} of {{ total_parts }})</span>
+    </div>
+    <ol class="series-list">
+      {% for sp in series_posts %}
+      <li{% if sp.url == page.url %} class="is-current"{% endif %}>
+        {% if sp.url == page.url %}
+        <span>{{ sp.title }}</span> <span class="series-badge">current</span>
+        {% else %}
+        <a href="{{ site.baseurl }}{{ sp.url }}">{{ sp.title }}</a>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </aside>
+  {% endif %}
+  {% endif %}
+
+  <div id="toc-mount"></div>
 
   <div class="post-content">
     {{ content }}
@@ -31,13 +59,15 @@ layout: default
 
   {% if page.previous.url or page.next.url %}
   <nav class="post-nav" aria-label="Post navigation">
-    <div>
+    <div class="post-nav-prev">
       {% if page.previous.url %}
+      <span class="post-nav-label">Previous</span>
       <a href="{{ site.baseurl }}{{ page.previous.url }}">&larr; {{ page.previous.title }}</a>
       {% endif %}
     </div>
-    <div>
+    <div class="post-nav-next">
       {% if page.next.url %}
+      <span class="post-nav-label">Next</span>
       <a href="{{ site.baseurl }}{{ page.next.url }}">{{ page.next.title }} &rarr;</a>
       {% endif %}
     </div>

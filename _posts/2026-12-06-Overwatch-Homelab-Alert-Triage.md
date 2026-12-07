@@ -1,6 +1,9 @@
 ---
 layout: post
 title: "Overwatch: Single-Pane Homelab Triage and AI Console"
+series: "Homelab Security Stack"
+series_order: 5
+image: /attachments/homelab-stack/overwatch-dashboard.png
 date: 2026-12-06 23:10:00 +0000
 categories:
     - posts
